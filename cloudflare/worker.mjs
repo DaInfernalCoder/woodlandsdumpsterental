@@ -1,4 +1,5 @@
 import policy from './policy.json';
+import { markdownResponse } from './markdown.mjs';
 const escaped = s => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
 function match(pattern,path) {
   if (pattern === '/:path*.html') return path.endsWith('.html') ? [path,path.slice(1,-5)] : null;
@@ -43,6 +44,6 @@ export default {
   }
   const headers=new Headers(response.headers);
   for(const rule of policy.config.headers||[])if(match(rule.source,p))for(const h of rule.headers)headers.set(h.key,h.value);
-  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+  return markdownResponse(request,new Response(response.body,{status:response.status,statusText:response.statusText,headers}));
  }
 };
