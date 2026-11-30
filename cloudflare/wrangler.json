@@ -1,17 +1,14 @@
 {
   "name": "woodlands-dumpster-rental-co",
   "account_id": "bb8bd238dc1fcb3cb43ca82e6fe2425c",
-  "main": "worker-api.mjs",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-11-24",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
   "workers_dev": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "none",
-    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
     "run_worker_first": true
   }
 }
